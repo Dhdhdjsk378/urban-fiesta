@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OpenRanker — SEO Autopilot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#">
+      <span class="mark">OR</span>
+      <span>OpenRanker</span>
+    </a>
+    <a href="#app">Live app</a>
+    <a href="#setup">Setup</a>
+    <a href="#results">Results</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="pill">Real backend required</p>
+        <h1>SEO autopilot that uses real connections.</h1>
+        <p>
+          Crawl a real website, extract keyword opportunities, generate an AI article with Cloudflare Workers AI,
+          then publish live to WordPress, Blogger, GitHub, or a webhook.
+        </p>
+        <a class="btn" href="#app">Start workflow</a>
+      </div>
+
+      <div class="hero-card">
+        <h3>Real workflow</h3>
+        <div class="steps">
+          <span>1. Crawl site</span>
+          <span>2. Learn voice</span>
+          <span>3. Find keywords</span>
+          <span>4. Generate article</span>
+          <span>5. Publish live</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="app" class="app">
+      <aside>
+        <strong>OpenRanker</strong>
+        <button data-panel="connections" class="tab active">Connections</button>
+        <button data-panel="scan" class="tab">Scan</button>
+        <button data-panel="keywords" class="tab">Keywords</button>
+        <button data-panel="article" class="tab">Article</button>
+        <button data-panel="publish" class="tab">Publish</button>
+        <button data-panel="autopilot" class="tab">Autopilot</button>
+      </aside>
+
+      <section class="workspace">
+        <div id="notice" class="notice">Connect your backend first.</div>
+
+        <section id="panel-connections" class="panel active">
+          <h2 id="setup">Real API connections</h2>
+          <div class="grid">
+            <label>API base URL
+              <input id="apiBase" placeholder="https://seo-api-platform.tupyup71.workers.dev" />
+            </label>
+            <label>Bearer token / API key
+              <input id="apiKey" type="password" placeholder="Your Cloudflare API_SECRET" />
+            </label>
+            <label>Scan endpoint
+              <input id="scanEndpoint" value="/api/scan" />
+            </label>
+            <label>Keywords endpoint
+              <input id="keywordsEndpoint" value="/api/keywords" />
+            </label>
+            <label>Article endpoint
+              <input id="articleEndpoint" value="/api/article" />
+            </label>
+            <label>Publish endpoint
+              <input id="publishEndpoint" value="/api/publish" />
+            </label>
+            <label>Autopilot endpoint
+              <input id="autopilotEndpoint" value="/api/autopilot" />
+            </label>
+          </div>
+          <button id="saveBtn">Save connections</button>
+          <button id="healthBtn" class="secondary">Test backend</button>
+        </section>
+
+        <section id="panel-scan" class="panel">
+          <h2>Live site scan</h2>
+          <label>Website URL
+            <input id="siteUrl" value="https://example.com" />
+          </label>
+          <label>Max pages to crawl
+            <input id="maxPages" type="number" min="1" max="10" value="5" />
+          </label>
+          <button id="scanBtn">Run real scan</button>
+          <div class="cards">
+            <div><span>Title</span><strong id="siteTitle">—</strong></div>
+            <div><span>Pages</span><strong id="pageCount">0</strong></div>
+            <div><span>Issues</span><strong id="issueCount">0</strong></div>
+            <div><span>Voice</span><strong id="voiceScore">—</strong></div>
+          </div>
+        </section>
+
+        <section id="panel-keywords" class="panel">
+          <h2>Keyword opportunities</h2>
+          <button id="keywordsBtn">Find keywords</button>
+          <div id="keywordList" class="list empty">No keywords yet.</div>
+        </section>
+
+        <section id="panel-article" class="panel">
+          <h2>AI article generator</h2>
+          <p class="muted">This uses Cloudflare Workers AI through your Worker. If AI is not enabled, the backend will tell you exactly what to add.</p>
+          <label>Keyword
+            <input id="keywordInput" placeholder="Choose a keyword or type one" />
+          </label>
+          <button id="articleBtn">Generate real AI article</button>
+          <label>Article title
+            <input id="articleTitle" />
+          </label>
+          <label>Article HTML
+            <textarea id="articleHtml"></textarea>
+          </label>
+        </section>
+
+        <section id="panel-publish" class="panel">
+          <h2>Publish live</h2>
+          <label>Platform
+            <select id="platform">
+              <option value="github">GitHub</option>
+              <option value="wordpress">WordPress</option>
+              <option value="blogger">Blogger</option>
+              <option value="webhook">Webhook</option>
+            </select>
+          </label>
+          <button id="publishBtn">Publish live now</button>
+        </section>
+
+        <section id="panel-autopilot" class="panel">
+          <h2>Run Soro-style autopilot</h2>
+          <p class="muted">This runs the whole backend workflow in one request: scan → keywords → AI article → live publish.</p>
+          <button id="autopilotBtn">Run autopilot and publish live</button>
+        </section>
+
+        <section id="results">
+          <h2>Results</h2>
+          <pre id="resultBox">No real response yet.</pre>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
